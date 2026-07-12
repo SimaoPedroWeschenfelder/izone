@@ -1,0 +1,156 @@
+/* =====================================================================
+   ESTILOS GLOBAIS — /src/styles/global.css
+   Visual clean/premium inspirado no mundo Apple: fundo claro
+   predominante, muito respiro, tipografia grande e elegante,
+   detalhes escuros/prata e micro-interações suaves (.2s).
+   Os estilos de cada área ficam em arquivos separados (imports abaixo).
+   ===================================================================== */
+
+@import './header.css';
+@import './footer.css';
+@import './components.css';
+@import './home.css';
+@import './catalogo.css';
+@import './produto.css';
+@import './carrinho.css';
+@import './checkout.css';
+@import './admin.css';
+
+:root {
+  --fundo: #ffffff;
+  --fundo-suave: #f5f5f7;
+  --texto: #1d1d1f;
+  --texto-2: #6e6e73;
+  --texto-3: #a1a1a6;
+  --acento: #0071e3;
+  --acento-escuro: #0060c2;
+  --linha: #e8e8ed;
+  --verde: #1d7a46;
+  --verde-suave: #e6f4ec;
+  --ambar: #8a6116;
+  --ambar-suave: #faf0da;
+  --vermelho: #c0392b;
+  --raio: 18px;
+  --raio-p: 12px;
+  --sombra: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.06);
+  --sombra-alta: 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 44px rgba(0, 0, 0, 0.1);
+  --fonte: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+  --transicao: 0.2s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fonte);
+  color: var(--texto);
+  background: transparent; /* o fundo fica na camada .bg-tema */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgba(0, 113, 227, 0.15); }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+input, select, textarea { font: inherit; color: inherit; }
+ul, ol { list-style: none; }
+fieldset { border: none; }
+
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; font-weight: 700; }
+h1 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+h2 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.page { min-height: 70vh; }
+
+/* --------- Títulos de seção --------- */
+.secao__titulo { font-size: clamp(1.4rem, 2.8vw, 1.9rem); letter-spacing: -0.025em; }
+.secao__cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.secao__link { color: var(--acento); font-weight: 500; font-size: 0.95rem; white-space: nowrap; }
+.secao__link:hover { text-decoration: underline; }
+
+/* --------- Botões --------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1.5px solid transparent;
+  transition: background var(--transicao), border-color var(--transicao),
+    transform var(--transicao), box-shadow var(--transicao), color var(--transicao);
+}
+.btn:active { transform: scale(0.98); }
+.btn--primario { background: var(--acento); color: #fff; }
+.btn--primario:hover { background: var(--acento-escuro); }
+.btn--primario:disabled { background: #c7c7cc; cursor: not-allowed; }
+.btn--fantasma { border-color: var(--linha); background: #fff; color: var(--texto); }
+.btn--fantasma:hover { border-color: #c7c7cc; background: var(--fundo-suave); }
+.btn--grande { padding: 14px 30px; font-size: 1rem; }
+.btn--bloco { width: 100%; }
+
+/* --------- Selos de condição --------- */
+.selo {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.selo--novo { background: var(--verde-suave); color: var(--verde); }
+.selo--seminovo { background: var(--ambar-suave); color: var(--ambar); }
+
+/* --------- Campos de formulário (checkout e admin) --------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--texto-2);
+}
+.campo input,
+.campo select,
+.campo textarea {
+  border: 1.5px solid var(--linha);
+  border-radius: var(--raio-p);
+  padding: 11px 14px;
+  background: #fff;
+  color: var(--texto);
+  font-size: 0.95rem;
+  width: 100%;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+.campo textarea { resize: vertical; }
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+}
+.campo--cheio { grid-column: 1 / -1; }
+.campo__opcional { font-weight: 400; color: var(--texto-3); }

@@ -1,0 +1,42 @@
+/* Rodapé */
+
+.footer {
+  border-top: 1px solid var(--linha);
+  background: var(--fundo-suave);
+  margin-top: 96px;
+}
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+.footer__col { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.footer__col h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texto-2);
+  margin-bottom: 4px;
+}
+.footer__col a { color: var(--texto-2); font-size: 0.92rem; transition: color var(--transicao); }
+.footer__col a:hover { color: var(--texto); }
+.footer__logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; }
+.footer__logo-i { color: var(--acento); }
+.footer__slogan { color: var(--texto-2); font-size: 0.95rem; }
+.footer__meta { color: var(--texto-3); font-size: 0.85rem; }
+.footer__base { border-top: 1px solid var(--linha); }
+.footer__base p {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  font-size: 0.8rem;
+  color: var(--texto-3);
+}
+
+@media (max-width: 860px) {
+  .footer__inner { grid-template-columns: 1fr 1fr; padding: 40px 24px 28px; gap: 32px; }
+  .footer__col--marca { grid-column: 1 / -1; }
+}

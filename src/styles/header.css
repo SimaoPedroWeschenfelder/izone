@@ -1,0 +1,85 @@
+/* Cabeçalho fixo com efeito de vidro (blur) — navegação próxima ao topo */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--linha);
+}
+.header__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.header__logo { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; }
+.header__logo-i { color: var(--acento); }
+.header__nav { display: flex; gap: 24px; }
+.header__nav a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--texto-2);
+  transition: color var(--transicao);
+}
+.header__nav a:hover,
+.header__nav a.active { color: var(--texto); }
+.header__acoes { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.header__carrinho {
+  position: relative;
+  display: inline-flex;
+  padding: 9px;
+  border-radius: 12px;
+  color: var(--texto);
+  transition: background var(--transicao);
+}
+.header__carrinho:hover { background: var(--fundo-suave); }
+.header__badge {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header__hamburguer {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 9px;
+  border-radius: 10px;
+}
+.header__hamburguer span { width: 20px; height: 2px; background: var(--texto); border-radius: 2px; }
+
+@media (max-width: 860px) {
+  .header__nav {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 10px 24px 18px;
+    border-bottom: 1px solid var(--linha);
+  }
+  .header__nav--aberto { display: flex; }
+  .header__nav a { padding: 11px 0; font-size: 1rem; }
+  .header__hamburguer { display: flex; }
+}

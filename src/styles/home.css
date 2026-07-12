@@ -1,0 +1,188 @@
+/* Página inicial: hero, categorias, destaques, banner e benefícios */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 104px 0 96px;
+  border-bottom: 1px solid var(--linha);
+}
+.hero__conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.hero__eyebrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+.hero__titulo {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  max-width: 820px;
+}
+.hero__sub {
+  max-width: 560px;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: var(--texto-2);
+}
+.hero__acoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-width: 640px) {
+  .hero {
+    padding: 72px 0 64px;
+  }
+}
+
+/* --------- Categorias --------- */
+.categorias {
+  padding-top: 72px;
+}
+.categorias__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.categorias__tile {
+  border-radius: var(--raio);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    transform var(--transicao),
+    box-shadow var(--transicao);
+}
+.categorias__tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-alta);
+}
+.categorias__tile h3 {
+  font-size: 1.15rem;
+}
+.categorias__tile p {
+  font-size: 0.88rem;
+  color: var(--texto-2);
+}
+.categorias__contagem {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.categorias__tile--iphone {
+  background: linear-gradient(150deg, #eef0f5, #fafbfd);
+}
+.categorias__tile--iphone .categorias__contagem {
+  color: #6b7280;
+}
+.categorias__tile--playstation {
+  background: linear-gradient(150deg, #e9eefb, #f7faff);
+}
+.categorias__tile--playstation .categorias__contagem {
+  color: #47609f;
+}
+.categorias__tile--xbox {
+  background: linear-gradient(150deg, #e9f4ed, #f6fbf7);
+}
+.categorias__tile--xbox .categorias__contagem {
+  color: #47825b;
+}
+.categorias__tile--acessorios {
+  background: linear-gradient(150deg, #f4f1ea, #fbfaf7);
+}
+.categorias__tile--acessorios .categorias__contagem {
+  color: #8c7f60;
+}
+
+/* --------- Destaques --------- */
+.destaques {
+  padding-top: 72px;
+}
+
+/* --------- Banner de ofertas (contraste pontual, estilo Apple) --------- */
+.banner-ofertas {
+  margin-top: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 44px 48px;
+  border-radius: 24px;
+  margin: 20px;
+  background: linear-gradient(120deg, #101013 0%, #26262e 60%, #3a3a46 100%);
+  color: #fff;
+  transition:
+    transform var(--transicao),
+    box-shadow var(--transicao);
+}
+.banner-ofertas:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-alta);
+}
+.banner-ofertas__eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #a1a1a6;
+  margin-bottom: 8px;
+}
+.banner-ofertas h2 {
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+  letter-spacing: -0.02em;
+}
+.banner-ofertas__sub {
+  color: #c7c7cc;
+  margin-top: 8px;
+  max-width: 480px;
+}
+.banner-ofertas .btn {
+  flex-shrink: 0;
+  background: #fff;
+  color: var(--texto);
+}
+.banner-ofertas .btn:hover {
+  background: var(--fundo-suave);
+}
+@media (max-width: 720px) {
+  .banner-ofertas {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 28px;
+  }
+}
+
+/* --------- Benefícios --------- */
+.beneficios {
+  margin-top: 72px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.beneficios__item {
+  background: var(--fundo-suave);
+  border-radius: var(--raio);
+  padding: 24px;
+}
+.beneficios__item h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.beneficios__item p {
+  font-size: 0.88rem;
+  color: var(--texto-2);
+}
